@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elite Snack Vending | Premium Vending Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep-blue: #0f2442;
+    --teal: #0e7c6b;
+    --teal-light: #12a98f;
+    --teal-pale: #e6f7f4;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --off-white: #f8f6f1;
+    --light-gray: #f0eff0;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+    --white: #ffffff;
+    --shadow-sm: 0 2px 12px rgba(10,22,40,0.08);
+    --shadow-md: 0 8px 32px rgba(10,22,40,0.14);
+    --shadow-lg: 0 20px 60px rgba(10,22,40,0.18);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    transition: var(--transition);
+  }
+  nav.scrolled {
+    background: rgba(10,22,40,0.99);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo-text {
+    display: flex; flex-direction: column;
+  }
+  .nav-logo-text span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo-text span:last-child {
+    font-size: 10px;
+    color: var(--teal-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 6px;
+    list-style: none;
+  }
+  .nav-links li a {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: var(--transition);
+    letter-spacing: 0.03em;
+    cursor: pointer;
+  }
+  .nav-links li a:hover,
+  .nav-links li a.active {
+    color: var(--white);
+    background: rgba(255,255,255,0.08);
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light)) !important;
+    color: var(--white) !important;
+    padding: 8px 20px !important;
+    border-radius: 8px !important;
+  }
+  .nav-cta:hover {
+    background: var(--teal-light) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(14,124,107,0.4) !important;
+  }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 5%;
+    z-index: 999;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .mobile-menu a:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 120px 5% 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(14,124,107,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #0a1628 0%, #0f2442 50%, #0a1f35 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(14,124,107,0.15);
+    border: 1px solid rgba(14,124,107,0.3);
+    color: var(--teal-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .hero-title .accent {
+    background: linear-gradient(135deg, var(--teal-light), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 44px;
+    font-weight: 300;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(14,124,107,0.45);
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-stats {
+    display: flex; gap: 40px;
+    margin-top: 56px;
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .hero-machine-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 40px 32px;
+    backdrop-filter: blur(20px);
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+  }
+  .machine-icon-main {
+    font-size: 100px;
+    text-align: center;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 8px 24px rgba(14,124,107,0.3));
+  }
+  .machine-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .machine-tag {
+    background: rgba(14,124,107,0.15);
+    border: 1px solid rgba(14,124,107,0.25);
+    color: var(--teal-light);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+  .machine-features {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .machine-feature {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+  }
+  .machine-feature .icon { font-size: 20px; }
+  .machine-feature .text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+  }
+  .hero-float-1 {
+    position: absolute;
+    top: -20px; right: -20px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+  }
+  .hero-float-2 {
+    position: absolute;
+    bottom: -16px; left: -16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 5%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .section-subtitle {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 560px;
+    font-weight: 300;
+  }
+  .section-header { margin-bottom: 60px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-subtitle { margin: 0 auto; }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--off-white);
+    padding: 60px 5%;
+  }
+  .about-strip-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #e0ddd8;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .strip-item {
+    background: var(--white);
+    padding: 36px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: var(--transition);
+  }
+  .strip-item:hover { background: var(--teal-pale); }
+  .strip-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .strip-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .strip-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* ── SERVICES CARDS ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid #e8e8e8;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .service-card-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    background: var(--off-white);
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(248,246,241,0.8), transparent);
+  }
+  .service-card-body { padding: 28px; }
+  .service-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .service-card-desc {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .service-locations {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .service-loc-tag {
+    background: var(--teal-pale);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── WHY US ── */
+  .why-section { background: var(--navy); }
+  .why-section .section-title,
+  .why-section .section-label { color: var(--white); }
+  .why-section .section-subtitle { color: rgba(255,255,255,0.55); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    opacity: 0;
+    transition: var(--transition);
+  }
+  .why-card:hover { border-color: rgba(14,124,107,0.25); }
+  .why-card:hover::before { opacity: 1; }
+  .why-card-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+  .why-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .why-card-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.75;
+  }
+
+  /* ── PRODUCTS GRID ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .product-card {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    text-align: center;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .product-img {
+    height: 150px;
+    background: var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+  }
+  .product-info {
+    padding: 16px;
+  }
+  .product-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .product-cat {
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── LOCATIONS ── */
+  .locations-section { background: var(--off-white); }
+  .locations-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .loc-card {
+    background: var(--white);
+    border: 1px solid #e8e8e8;
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    transition: var(--transition);
+  }
+  .loc-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+  }
+  .loc-icon { font-size: 36px; margin-bottom: 12px; }
+  .loc-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .loc-desc { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--teal) 0%, #0d6655 50%, var(--deep-blue) 100%);
+    padding: 100px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(255,255,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 50%);
+  }
+  .cta-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .cta-banner-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative;
+  }
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .btn-white {
+    background: var(--white);
+    color: var(--teal);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  /* ── ABOUT PAGE ── */
+  .about-hero {
+    background: var(--navy);
+    padding: 160px 5% 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 60%, rgba(14,124,107,0.15) 0%, transparent 60%);
+  }
+  .about-hero .section-label { color: var(--teal-light); }
+  .about-hero .section-title { color: var(--white); }
+  .about-hero .section-subtitle {
+    color: rgba(255,255,255,0.55);
+    margin: 0 auto;
+  }
+  .about-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-story-visual {
+    background: var(--teal-pale);
+    border-radius: 24px;
+    height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-story-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(14,124,107,0.12);
+    border-radius: 50%;
+  }
+  .about-story-text .section-title { font-size: 36px; }
+  .about-story-text p {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .value-card {
+    background: var(--off-white);
+    border-radius: var(--radius);
+    padding: 32px;
+    border-top: 3px solid var(--teal);
+  }
+  .value-icon { font-size: 36px; margin-bottom: 16px; }
+  .value-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .value-desc { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+  .team-section { background: var(--navy); padding: 100px 5%; }
+  .team-section .section-title,
+  .team-section .section-label { color: var(--white); }
+  .team-section .section-subtitle { color: rgba(255,255,255,0.55); }
+  .team-points {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+    max-width: 1200px; margin: 60px auto 0;
+  }
+  .team-point {
+    display: flex; gap: 20px;
+    padding: 28px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+  }
+  .team-point-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--teal-light);
+    opacity: 0.5;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 48px;
+  }
+  .team-point-title {
+    font-weight: 700; font-size: 16px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .team-point-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--off-white);
+    padding: 100px 5%;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    max-width: 1200px; margin: 0 auto;
+    align-items: start;
+  }
+  .contact-info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+  .contact-info-sub {
+    font-size: 16px; color: var(--text-mid);
+    line-height: 1.75; margin-bottom: 40px;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid #eee;
+    transition: var(--transition);
+  }
+  .contact-item:hover { border-color: var(--teal); }
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    background: var(--teal-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .contact-item-label { font-size: 12px; color: var(--text-light); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-item-value { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+  .contact-form {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: var(--radius-lg);
+    padding: 44px;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 28px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 13px; font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: var(--white);
+    transition: var(--transition);
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(14,124,107,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060f1e;
+    padding: 70px 5% 30px;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .footer-brand-tagline {
+    font-size: 13px; line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .footer-social { display: flex; gap: 12px; }
+  .footer-social-btn {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .footer-social-btn:hover { background: var(--teal); border-color: var(--teal); }
+  .footer-col-title {
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .footer-col ul li a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .footer-bottom span { color: var(--teal-light); }
+
+  /* ── SERVICES PAGE ── */
+  .services-hero {
+    background: var(--navy);
+    padding: 160px 5% 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .services-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(14,124,107,0.15) 0%, transparent 60%);
+  }
+  .services-hero .section-label { color: var(--teal-light); }
+  .services-hero .section-title { color: var(--white); }
+  .services-hero .section-subtitle { color: rgba(255,255,255,0.55); margin: 0 auto; }
+  .service-detail-section { padding: 100px 5%; }
+  .service-detail-section:nth-child(even) { background: var(--off-white); }
+  .service-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .service-detail-grid.reverse { direction: rtl; }
+  .service-detail-grid.reverse > * { direction: ltr; }
+  .service-detail-visual {
+    background: var(--teal-pale);
+    border-radius: 24px;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-detail-visual::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 160px; height: 160px;
+    background: rgba(14,124,107,0.15);
+    border-radius: 50%;
+  }
+  .service-detail-text .section-title { font-size: 34px; }
+  .service-detail-text p {
+    font-size: 16px; color: var(--text-mid);
+    line-height: 1.8; margin-bottom: 24px;
+  }
+  .service-checklist {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .service-check {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--text-dark); font-weight: 500;
+  }
+  .service-check::before {
+    content: '✓';
+    width: 22px; height: 22px;
+    background: var(--teal-pale);
+    color: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .area-coverage {
+    background: var(--navy);
+    padding: 100px 5%;
+  }
+  .area-coverage .section-title,
+  .area-coverage .section-label { color: var(--white); }
+  .area-coverage .section-subtitle { color: rgba(255,255,255,0.55); }
+  .areas-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+    max-width: 1200px; margin: 60px auto 0;
+  }
+  .area-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    transition: var(--transition);
+  }
+  .area-item:hover {
+    border-color: rgba(14,124,107,0.4);
+    background: rgba(14,124,107,0.08);
+  }
+  .area-item-icon { font-size: 24px; }
+  .area-item-text {
+    font-size: 15px; font-weight: 600;
+    color: var(--white);
+  }
+
+  /* ── PRODUCTS PAGE ── */
+  .products-hero {
+    background: var(--navy);
+    padding: 160px 5% 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .products-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(14,124,107,0.15) 0%, transparent 60%);
+  }
+  .products-hero .section-label { color: var(--teal-light); }
+  .products-hero .section-title { color: var(--white); }
+  .products-hero .section-subtitle { color: rgba(255,255,255,0.55); margin: 0 auto; }
+  .products-page-section { padding: 100px 5%; }
+  .product-category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--teal-pale);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .products-big-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+  .big-product-card {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    text-align: center;
+  }
+  .big-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--teal);
+  }
+  .big-product-img {
+    height: 140px;
+    background: linear-gradient(135deg, var(--light-gray), var(--teal-pale));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 54px;
+  }
+  .big-product-info { padding: 16px 14px; }
+  .big-product-name { font-weight: 700; font-size: 13px; color: var(--text-dark); margin-bottom: 4px; }
+  .big-product-cat { font-size: 11px; color: var(--teal); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .note-banner {
+    background: var(--teal-pale);
+    border: 1px solid rgba(14,124,107,0.2);
+    border-radius: var(--radius);
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px;
+    font-size: 15px; color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: var(--teal);
+    color: var(--white);
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-content { grid-template-columns: 1fr; gap: 50px; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+    .locations-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .about-story { grid-template-columns: 1fr; }
+    .service-detail-grid, .service-detail-grid.reverse { grid-template-columns: 1fr; direction: ltr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .products-big-grid { grid-template-columns: repeat(3, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .about-strip-inner { grid-template-columns: repeat(2, 1fr); }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .team-points { grid-template-columns: 1fr; }
+    .areas-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { padding: 110px 5% 60px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .locations-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-strip-inner { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .products-big-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .areas-list { grid-template-columns: 1fr; }
+    .contact-form { padding: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" onclick="navigate('home')">
+    <div class="nav-logo-icon">🏪</div>
+    <div class="nav-logo-text">
+      <span>Elite Snack Vending</span>
+      <span>Premium Vending Solutions</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="navigate('about')" id="nav-about">About Us</a></li>
+    <li><a onclick="navigate('services')" id="nav-services">Services</a></li>
+    <li><a onclick="navigate('products')" id="nav-products">Products</a></li>
+    <li><a onclick="navigate('contact')" id="nav-contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="navigate('home')">Home</a>
+  <a onclick="navigate('about')">About Us</a>
+  <a onclick="navigate('services')">Services</a>
+  <a onclick="navigate('products')">Products</a>
+  <a onclick="navigate('contact')">Get a Quote</a>
+</div>
+
+<!-- ══════════════════ HOME PAGE ══════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <!-- <div class="hero-badge">Serving the Greater Region</div> -->
+        <h1 class="hero-title">
+          Premium Snack<br/>
+          Vending for<br/>
+          <span class="accent">Every Space</span>
+        </h1>
+        <p class="hero-subtitle">
+          We place and maintain high-quality vending machines in workplaces, schools, gyms, auto shops, and emergency service areas — completely free to your business.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="navigate('contact')">
+            Request a Machine →
+          </button>
+          <button class="btn-outline" onclick="navigate('services')">
+            Our Services
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">Free Placement</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">5+</div>
+            <div class="hero-stat-label">Location Types</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">24/7</div>
+            <div class="hero-stat-label">Machine Service</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="hero.png" alt="">
+        <!-- 
+        <div class="hero-machine-card">
+          <div class="hero-float-1">✦ Free Installation</div>
+          <div class="machine-icon-main">🏪</div>
+          <div class="machine-tags">
+            <span class="machine-tag">Snacks</span>
+            <span class="machine-tag">Beverages</span>
+            <span class="machine-tag">Healthy Options</span>
+          </div>
+          <div class="machine-features">
+            <div class="machine-feature">
+              <span class="icon">⚡</span>
+              <span class="text">Cashless & cash payment ready</span>
+            </div>
+            <div class="machine-feature">
+              <span class="icon">🔧</span>
+              <span class="text">Regular maintenance included</span>
+            </div>
+            <div class="machine-feature">
+              <span class="icon">🥗</span>
+              <span class="text">Customizable product selection</span>
+            </div>
+          </div>
+          <div class="hero-float-2">📍 Multiple locations served</div>
+        </div>
+        -->>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="about-strip">
+    <div class="about-strip-inner">
+      <div class="strip-item">
+        <div class="strip-icon">🆓</div>
+        <div>
+          <div class="strip-title">Free to Your Business</div>
+          <div class="strip-desc">No cost for machine placement, installation, or maintenance.</div>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">🔄</div>
+        <div>
+          <div class="strip-title">Regularly Restocked</div>
+          <div class="strip-desc">Fresh products guaranteed with scheduled restocking visits.</div>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">🛠️</div>
+        <div>
+          <div class="strip-title">Fast Repair Response</div>
+          <div class="strip-desc">Any technical issue is promptly handled by our team.</div>
+        </div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-icon">🎯</div>
+        <div>
+          <div class="strip-title">Custom Product Mix</div>
+          <div class="strip-desc">Choose the snacks and drinks your people love most.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES OVERVIEW -->
+  <section style="padding: 100px 5%; background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Vending Solutions<br/>Built for Your Needs</h2>
+        <p class="section-subtitle">From corporate offices to emergency service stations, we deliver fully managed vending services at zero cost to you.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-card-img">🏢</div>
+          <div class="service-card-body">
+            <div class="service-card-title">Workplace Vending</div>
+            <p class="service-card-desc">Keep your team energized with a curated selection of snacks and beverages, available around the clock.</p>
+            <div class="service-locations">
+              <span class="service-loc-tag">Offices</span>
+              <span class="service-loc-tag">Warehouses</span>
+              <span class="service-loc-tag">Corporate</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img">🎓</div>
+          <div class="service-card-body">
+            <div class="service-card-title">Schools & Universities</div>
+            <p class="service-card-desc">Nutritious and approved snack options for students and staff, compliant with school nutrition guidelines.</p>
+            <div class="service-locations">
+              <span class="service-loc-tag">K–12 Schools</span>
+              <span class="service-loc-tag">Universities</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img">💪</div>
+          <div class="service-card-body">
+            <div class="service-card-title">Gyms & Fitness Centers</div>
+            <p class="service-card-desc">Protein bars, sports drinks, and healthy snacks to fuel workouts and support active lifestyles.</p>
+            <div class="service-locations">
+              <span class="service-loc-tag">Gyms</span>
+              <span class="service-loc-tag">Fitness Centers</span>
+              <span class="service-loc-tag">Rec Centers</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img">🔧</div>
+          <div class="service-card-body">
+            <div class="service-card-title">Auto Shops</div>
+            <p class="service-card-desc">Convenient snacking for mechanics and waiting customers during their vehicle service visits.</p>
+            <div class="service-locations">
+              <span class="service-loc-tag">Auto Repair</span>
+              <span class="service-loc-tag">Dealerships</span>
+              <span class="service-loc-tag">Tire Centers</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img">🚒</div>
+          <div class="service-card-body">
+            <div class="service-card-title">Emergency Services</div>
+            <p class="service-card-desc">Reliable 24/7 access to food and drinks for first responders who can't always step away.</p>
+            <div class="service-locations">
+              <span class="service-loc-tag">Fire Stations</span>
+              <span class="service-loc-tag">Police Depts</span>
+              <span class="service-loc-tag">EMS</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img">📍</div>
+          <div class="service-card-body">
+            <div class="service-card-title">Other Locations</div>
+            <p class="service-card-desc">We serve any high-traffic location that could benefit from convenient, quality vending solutions.</p>
+            <div class="service-locations">
+              <span class="service-loc-tag">Hotels</span>
+              <span class="service-loc-tag">Hospitals</span>
+              <span class="service-loc-tag">More</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label" style="color:var(--teal-light)">Why Choose Us</div>
+        <h2 class="section-title" style="color:var(--white)">The Elite Snack Vending<br/>Difference</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.55);margin:0 auto">We don't just drop off a machine. We partner with you to deliver a seamless, maintained vending experience your people will love.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-card-icon">🆓</div>
+          <div class="why-card-title">Zero Cost Placement</div>
+          <p class="why-card-desc">Our vending machines are placed at no cost to your business. We handle everything — delivery, installation, and setup — so you don't pay a dime.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">🔧</div>
+          <div class="why-card-title">Full-Service Maintenance</div>
+          <p class="why-card-desc">Our team handles all repairs, restocking, and cleaning. If something breaks, we respond fast so your machine stays up and running.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">🥗</div>
+          <div class="why-card-title">Customizable Selection</div>
+          <p class="why-card-desc">Choose from a wide range of snacks and beverages tailored to your team's preferences, from classic favorites to healthier alternatives.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">🤝</div>
+          <div class="why-card-title">Local & Dedicated</div>
+          <p class="why-card-desc">We're a local business committed to building long-term partnerships. You'll always have a real person to call, not a corporate hotline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS PREVIEW -->
+  <section style="padding: 100px 5%; background: var(--off-white);">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Our Products</div>
+        <h2 class="section-title">Stocked With<br/>Something for Everyone</h2>
+        <p class="section-subtitle">From crunchy chips to protein bars to cold drinks — our machines carry the brands and flavors people actually want.</p>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img">🥨</div>
+          <div class="product-info">
+            <div class="product-name">Chips & Pretzels</div>
+            <div class="product-cat">Classic Snacks</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🍫</div>
+          <div class="product-info">
+            <div class="product-name">Candy & Chocolate</div>
+            <div class="product-cat">Sweet Treats</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">💪</div>
+          <div class="product-info">
+            <div class="product-name">Protein Bars</div>
+            <div class="product-cat">Healthy Options</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🧃</div>
+          <div class="product-info">
+            <div class="product-name">Juices & Water</div>
+            <div class="product-cat">Beverages</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🥤</div>
+          <div class="product-info">
+            <div class="product-name">Energy Drinks</div>
+            <div class="product-cat">Beverages</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🍪</div>
+          <div class="product-info">
+            <div class="product-name">Cookies & Crackers</div>
+            <div class="product-cat">Bakery Snacks</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🥜</div>
+          <div class="product-info">
+            <div class="product-name">Nuts & Trail Mix</div>
+            <div class="product-cat">Healthy Options</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🧋</div>
+          <div class="product-info">
+            <div class="product-name">Cold Beverages</div>
+            <div class="product-cat">Drinks</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:44px">
+        <button class="btn-primary" onclick="navigate('products')">View All Products →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section style="padding: 100px 5%;">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Where We Serve</div>
+        <h2 class="section-title">We Come to You</h2>
+        <p class="section-subtitle">We serve a wide range of location types across the region — if your space has people, we can help keep them fueled.</p>
+      </div>
+      <div class="locations-grid">
+        <div class="loc-card">
+          <div class="loc-icon">🏢</div>
+          <div class="loc-name">Workplaces</div>
+          <div class="loc-desc">Offices, warehouses, and corporate campuses</div>
+        </div>
+        <div class="loc-card">
+          <div class="loc-icon">🎓</div>
+          <div class="loc-name">Schools</div>
+          <div class="loc-desc">K–12 schools and universities</div>
+        </div>
+        <div class="loc-card">
+          <div class="loc-icon">💪</div>
+          <div class="loc-name">Gyms</div>
+          <div class="loc-desc">Fitness centers and rec facilities</div>
+        </div>
+        <div class="loc-card">
+          <div class="loc-icon">🔧</div>
+          <div class="loc-name">Auto Shops</div>
+          <div class="loc-desc">Repair shops and dealerships</div>
+        </div>
+        <div class="loc-card">
+          <div class="loc-icon">🚒</div>
+          <div class="loc-name">Emergency Services</div>
+          <div class="loc-desc">Fire, police, and EMS stations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h2 class="cta-banner-title">Ready to Bring Vending<br/>to Your Location?</h2>
+    <p class="cta-banner-sub">It's completely free to get started. Fill out our quick form and we'll be in touch to set up your machine.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="navigate('contact')">Request Your Machine Today</button>
+      <button class="btn-outline" onclick="navigate('about')" style="border-color:rgba(255,255,255,0.3)">Learn About Us</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand-name">Elite Snack Vending</div>
+        <p class="footer-brand-tagline">Premium vending machine placement and management for workplaces, schools, gyms, and more. Free to your business.</p>
+        <div class="footer-social">
+          <div class="footer-social-btn">f</div>
+          <div class="footer-social-btn">in</div>
+          <div class="footer-social-btn">ig</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul>
+          <li><a onclick="navigate('home')">Home</a></li>
+          <li><a onclick="navigate('about')">About Us</a></li>
+          <li><a onclick="navigate('services')">Services</a></li>
+          <li><a onclick="navigate('products')">Products</a></li>
+          <li><a onclick="navigate('contact')">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Locations</div>
+        <ul>
+          <li><a>Workplaces</a></li>
+          <li><a>Schools & Universities</a></li>
+          <li><a>Gyms & Fitness Centers</a></li>
+          <li><a>Auto Shops</a></li>
+          <li><a>Emergency Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a>info@EliteSnackVending.com</a></li>
+          <li><a>EliteSnackVending.com</a></li>
+          <li><a>Request a Machine</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Elite Snack Vending. All rights reserved.</div>
+      <div>Designed for <span>EliteSnackVending.com</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════ ABOUT PAGE ══════════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="section-label" style="color:var(--teal-light)">Our Story</div>
+    <h1 class="section-title" style="color:var(--white);margin-bottom:16px">About Elite Snack Vending</h1>
+    <p class="section-subtitle" style="color:rgba(255,255,255,0.55);margin:0 auto;max-width:560px">We're a local vending company committed to delivering fresh, convenient snack solutions to businesses and organizations across the region.</p>
+  </div>
+
+  <div style="padding: 100px 5%;">
+    <div class="about-story">
+      <div class="about-story-visual">
+        🏪
+        <div style="font-size:16px;color:var(--teal);font-weight:600;font-family:'DM Sans',sans-serif">Elite Snack Vending</div>
+      </div>
+      <div class="about-story-text">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Local. Dedicated.<br/>Reliable.</h2>
+        <p>Elite Snack Vending was founded with one mission: to make quality snacking accessible and effortless for any organization. We believe that keeping people fueled shouldn't be a hassle — for the business owner or the people they serve.</p>
+        <p>We specialize in snack vending machine placement across workplaces, schools, gyms, auto shops, and emergency service areas. Our service is completely free to host locations — we handle every aspect of the vending operation so you don't have to.</p>
+        <p>We are 100% focused on snack vending. We don't do ATMs, coffee machines, or other services — just great snacks and beverages, delivered and maintained with care.</p>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding: 0 5% 100px; background: var(--white);">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Our Values</div>
+        <h2 class="section-title">What Drives Us</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <div class="value-title">Simplicity First</div>
+          <p class="value-desc">We keep things simple — for us and for you. No complex contracts, no hidden fees, no headaches. Just vending done right.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div class="value-title">Partnership Mentality</div>
+          <p class="value-desc">We see every client as a long-term partner. Your satisfaction is our top priority, and we show up for you every time.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">✅</div>
+          <div class="value-title">Quality Products</div>
+          <p class="value-desc">We stock only fresh, popular products your people will actually want — and we customize based on your preferences.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <div class="value-title">Responsive Service</div>
+          <p class="value-desc">If there's ever a problem, we act fast. Our team is always available to keep your vending experience running smoothly.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌱</div>
+          <div class="value-title">Community Focus</div>
+          <p class="value-desc">We're a local business investing in the communities we serve — from schools to emergency service stations.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <div class="value-title">Continuous Improvement</div>
+          <p class="value-desc">We listen to feedback and always look for ways to improve our product selection and service quality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label" style="color:var(--teal-light)">Our Commitment</div>
+        <h2 class="section-title" style="color:var(--white)">How We Serve You</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.55);margin:0 auto">From first contact to ongoing maintenance, here's what you can expect from Elite Snack Vending.</p>
+      </div>
+      <div class="team-points">
+        <div class="team-point">
+          <div class="team-point-num">01</div>
+          <div>
+            <div class="team-point-title">Free Consultation</div>
+            <p class="team-point-desc">We discuss your location, your team size, and the types of snacks and drinks that would serve your people best.</p>
+          </div>
+        </div>
+        <div class="team-point">
+          <div class="team-point-num">02</div>
+          <div>
+            <div class="team-point-title">Machine Placement</div>
+            <p class="team-point-desc">We deliver and install your vending machine at no cost — placed in the best spot for maximum convenience.</p>
+          </div>
+        </div>
+        <div class="team-point">
+          <div class="team-point-num">03</div>
+          <div>
+            <div class="team-point-title">Regular Restocking</div>
+            <p class="team-point-desc">Our team visits on a regular schedule to restock with fresh products and rotate in new items as needed.</p>
+          </div>
+        </div>
+        <div class="team-point">
+          <div class="team-point-num">04</div>
+          <div>
+            <div class="team-point-title">Ongoing Support</div>
+            <p class="team-point-desc">Any issue — mechanical or otherwise — is handled quickly by our responsive service team. You're never left waiting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2 class="cta-banner-title">Let's Work Together</h2>
+    <p class="cta-banner-sub">Interested in bringing Elite Snack Vending to your location? Get in touch — it's free and easy to get started.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="navigate('contact')">Contact Us Today</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand-name">Elite Snack Vending</div>
+        <p class="footer-brand-tagline">Premium vending machine placement for workplaces, schools, gyms, and more.</p>
+        <div class="footer-social">
+          <div class="footer-social-btn">f</div>
+          <div class="footer-social-btn">in</div>
+          <div class="footer-social-btn">ig</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul>
+          <li><a onclick="navigate('home')">Home</a></li>
+          <li><a onclick="navigate('about')">About Us</a></li>
+          <li><a onclick="navigate('services')">Services</a></li>
+          <li><a onclick="navigate('products')">Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a>info@EliteSnackVending.com</a></li>
+          <li><a>EliteSnackVending.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Elite Snack Vending. All rights reserved.</div>
+      <div>Designed for <span>EliteSnackVending.com</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════ SERVICES PAGE ══════════════════ -->
+<div id="page-services" class="page">
+  <div class="services-hero">
+    <div class="section-label">What We Offer</div>
+    <h1 class="section-title" style="color:var(--white);margin-bottom:16px">Our Vending Services</h1>
+    <p class="section-subtitle" style="margin:0 auto;max-width:560px">Comprehensive, fully managed vending solutions for every type of location — at absolutely no cost to your organization.</p>
+  </div>
+
+  <div class="service-detail-section">
+    <div class="service-detail-grid">
+      <div class="service-detail-visual">🏢</div>
+      <div class="service-detail-text">
+        <div class="section-label">Service Area 01</div>
+        <h2 class="section-title">Workplace Vending</h2>
+        <p>Whether it's a small office or a large warehouse, we provide vending solutions that keep your workforce energized throughout the day. Happy, fueled employees are more productive employees.</p>
+        <div class="service-checklist">
+          <div class="service-check">Custom product selections per your team's preferences</div>
+          <div class="service-check">Machines support both cash and cashless payments</div>
+          <div class="service-check">Regular restocking on a scheduled basis</div>
+          <div class="service-check">24/7 machine access for shift workers</div>
+          <div class="service-check">No cost to your business — ever</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-detail-section">
+    <div class="service-detail-grid reverse">
+      <div class="service-detail-visual">🎓</div>
+      <div class="service-detail-text">
+        <div class="section-label">Service Area 02</div>
+        <h2 class="section-title">Schools & Universities</h2>
+        <p>We partner with educational institutions to provide snack and beverage options that students and faculty will appreciate — stocked thoughtfully with healthier choices alongside classic favorites.</p>
+        <div class="service-checklist">
+          <div class="service-check">Nutrition-conscious product options available</div>
+          <div class="service-check">Options designed for students of all ages</div>
+          <div class="service-check">Faculty and staff favorites included</div>
+          <div class="service-check">Safe, reliable machines with no maintenance burden</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-detail-section">
+    <div class="service-detail-grid">
+      <div class="service-detail-visual">💪</div>
+      <div class="service-detail-text">
+        <div class="section-label">Service Area 03</div>
+        <h2 class="section-title">Gyms & Fitness Centers</h2>
+        <p>Give your members the fuel they need to push harder. We stock gym-appropriate products including protein bars, sports drinks, and energizing snacks designed for an active lifestyle.</p>
+        <div class="service-checklist">
+          <div class="service-check">Protein bars and performance snacks</div>
+          <div class="service-check">Sports drinks and hydration options</div>
+          <div class="service-check">Low-sugar and high-protein selections</div>
+          <div class="service-check">Machines placed in convenient high-traffic areas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-detail-section">
+    <div class="service-detail-grid reverse">
+      <div class="service-detail-visual">🔧</div>
+      <div class="service-detail-text">
+        <div class="section-label">Service Area 04</div>
+        <h2 class="section-title">Auto Shops</h2>
+        <p>Auto shops are busy environments with long hours. Our vending machines give mechanics quick access to snacks and drinks without leaving the shop — and give waiting customers something to enjoy.</p>
+        <div class="service-checklist">
+          <div class="service-check">Quick, convenient access for mechanics on the floor</div>
+          <div class="service-check">Waiting room machine placement available</div>
+          <div class="service-check">Mixed selection of snacks and cold beverages</div>
+          <div class="service-check">Machines maintained so you never have to worry</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-detail-section">
+    <div class="service-detail-grid">
+      <div class="service-detail-visual">🚒</div>
+      <div class="service-detail-text">
+        <div class="section-label">Service Area 05</div>
+        <h2 class="section-title">Emergency Service Areas</h2>
+        <p>First responders don't always have time to step away for food. We proudly serve fire stations, police departments, and EMS facilities with reliable, 24/7 vending access to fuel the people who keep our communities safe.</p>
+        <div class="service-checklist">
+          <div class="service-check">Round-the-clock machine availability</div>
+          <div class="service-check">Hearty, satisfying snack selections</div>
+          <div class="service-check">Priority restocking and rapid repair response</div>
+          <div class="service-check">Trusted service for critical facilities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="area-coverage">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-header center">
+        <div class="section-label" style="color:var(--teal-light)">Coverage</div>
+        <h2 class="section-title" style="color:var(--white)">Locations We Serve</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.55);margin:0 auto">We are actively expanding our service footprint across the region.</p>
+      </div>
+    </div>
+    <div class="areas-list">
+      <div class="area-item"><div class="area-item-icon">🏢</div><div class="area-item-text">Corporate Offices</div></div>
+      <div class="area-item"><div class="area-item-icon">🏭</div><div class="area-item-text">Warehouses & Factories</div></div>
+      <div class="area-item"><div class="area-item-icon">🏫</div><div class="area-item-text">K–12 Schools</div></div>
+      <div class="area-item"><div class="area-item-icon">🎓</div><div class="area-item-text">Colleges & Universities</div></div>
+      <div class="area-item"><div class="area-item-icon">💪</div><div class="area-item-text">Gyms & Fitness Centers</div></div>
+      <div class="area-item"><div class="area-item-icon">🏊</div><div class="area-item-text">Recreation Centers</div></div>
+      <div class="area-item"><div class="area-item-icon">🔧</div><div class="area-item-text">Auto Repair Shops</div></div>
+      <div class="area-item"><div class="area-item-icon">🚗</div><div class="area-item-text">Car Dealerships</div></div>
+      <div class="area-item"><div class="area-item-icon">🚒</div><div class="area-item-text">Fire Stations</div></div>
+      <div class="area-item"><div class="area-item-icon">👮</div><div class="area-item-text">Police Departments</div></div>
+      <div class="area-item"><div class="area-item-icon">🚑</div><div class="area-item-text">EMS Facilities</div></div>
+      <div class="area-item"><div class="area-item-icon">📍</div><div class="area-item-text">Other Locations</div></div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2 class="cta-banner-title">Don't See Your Location?<br/>Let's Talk.</h2>
+    <p class="cta-banner-sub">If your space has people, we can help. Reach out and we'll discuss how we can serve you.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="navigate('contact')">Get a Free Quote</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand-name">Elite Snack Vending</div>
+        <p class="footer-brand-tagline">Premium vending machine placement for workplaces, schools, gyms, and more.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul>
+          <li><a onclick="navigate('home')">Home</a></li>
+          <li><a onclick="navigate('about')">About Us</a></li>
+          <li><a onclick="navigate('services')">Services</a></li>
+          <li><a onclick="navigate('products')">Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a>info@EliteSnackVending.com</a></li>
+          <li><a>EliteSnackVending.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Elite Snack Vending. All rights reserved.</div>
+      <div>Designed for <span>EliteSnackVending.com</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════ PRODUCTS PAGE ══════════════════ -->
+<div id="page-products" class="page">
+  <div class="products-hero">
+    <div class="section-label">Our Products</div>
+    <h1 class="section-title" style="color:var(--white);margin-bottom:16px">Snacks People Love</h1>
+    <p class="section-subtitle" style="margin:0 auto;max-width:560px">From classic chips to healthy protein bars and refreshing cold drinks — our machines are stocked with real favorites, not filler.</p>
+  </div>
+
+  <section class="products-page-section">
+    <div class="container">
+      <div class="note-banner" style="margin-bottom:60px">
+        <span>ℹ️</span>
+        <span>Our products are for display purposes only — all vending is cashless or cash at the machine. No online purchasing available.</span>
+      </div>
+
+      <div class="product-category-title">🥨 Classic Snacks</div>
+      <div class="products-big-grid">
+        <div class="big-product-card"><div class="big-product-img">🥨</div><div class="big-product-info"><div class="big-product-name">Pretzels</div><div class="big-product-cat">Salty Snacks</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🍟</div><div class="big-product-info"><div class="big-product-name">Potato Chips</div><div class="big-product-cat">Salty Snacks</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🌽</div><div class="big-product-info"><div class="big-product-name">Popcorn</div><div class="big-product-cat">Salty Snacks</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🧀</div><div class="big-product-info"><div class="big-product-name">Cheese Crackers</div><div class="big-product-cat">Salty Snacks</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🍘</div><div class="big-product-info"><div class="big-product-name">Rice Cakes</div><div class="big-product-cat">Light Snacks</div></div></div>
+      </div>
+
+      <div class="product-category-title">🍫 Sweet Treats</div>
+      <div class="products-big-grid">
+        <div class="big-product-card"><div class="big-product-img">🍫</div><div class="big-product-info"><div class="big-product-name">Chocolate Bars</div><div class="big-product-cat">Candy</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🍬</div><div class="big-product-info"><div class="big-product-name">Gummy Candy</div><div class="big-product-cat">Candy</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🍪</div><div class="big-product-info"><div class="big-product-name">Cookies</div><div class="big-product-cat">Bakery</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🧁</div><div class="big-product-info"><div class="big-product-name">Snack Cakes</div><div class="big-product-cat">Bakery</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🍭</div><div class="big-product-info"><div class="big-product-name">Lollipops & Mints</div><div class="big-product-cat">Candy</div></div></div>
+      </div>
+
+      <div class="product-category-title">🥗 Healthy Options</div>
+      <div class="products-big-grid">
+        <div class="big-product-card"><div class="big-product-img">💪</div><div class="big-product-info"><div class="big-product-name">Protein Bars</div><div class="big-product-cat">Healthy</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🥜</div><div class="big-product-info"><div class="big-product-name">Mixed Nuts</div><div class="big-product-cat">Healthy</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🍇</div><div class="big-product-info"><div class="big-product-name">Trail Mix</div><div class="big-product-cat">Healthy</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🌾</div><div class="big-product-info"><div class="big-product-name">Granola Bars</div><div class="big-product-cat">Healthy</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🫙</div><div class="big-product-info"><div class="big-product-name">Yogurt Cups</div><div class="big-product-cat">Healthy</div></div></div>
+      </div>
+
+      <div class="product-category-title">🥤 Beverages</div>
+      <div class="products-big-grid">
+        <div class="big-product-card"><div class="big-product-img">🥤</div><div class="big-product-info"><div class="big-product-name">Soda</div><div class="big-product-cat">Drinks</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">💧</div><div class="big-product-info"><div class="big-product-name">Water</div><div class="big-product-cat">Drinks</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🧃</div><div class="big-product-info"><div class="big-product-name">Juice</div><div class="big-product-cat">Drinks</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">⚡</div><div class="big-product-info"><div class="big-product-name">Energy Drinks</div><div class="big-product-cat">Drinks</div></div></div>
+        <div class="big-product-card"><div class="big-product-img">🧋</div><div class="big-product-info"><div class="big-product-name">Iced Tea</div><div class="big-product-cat">Drinks</div></div></div>
+      </div>
+
+      <div class="note-banner">
+        <span>🎯</span>
+        <span><strong>Custom Selection Available:</strong> We can tailor the product mix in your machine to match your team's preferences. Just let us know what your people love!</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2 class="cta-banner-title">Want These in Your Building?</h2>
+    <p class="cta-banner-sub">Contact us today to request a machine. We'll set everything up at no cost to you.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="navigate('contact')">Request a Machine</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand-name">Elite Snack Vending</div>
+        <p class="footer-brand-tagline">Premium vending machine placement for workplaces, schools, gyms, and more.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul>
+          <li><a onclick="navigate('home')">Home</a></li>
+          <li><a onclick="navigate('about')">About Us</a></li>
+          <li><a onclick="navigate('services')">Services</a></li>
+          <li><a onclick="navigate('products')">Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a>info@EliteSnackVending.com</a></li>
+          <li><a>EliteSnackVending.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Elite Snack Vending. All rights reserved.</div>
+      <div>Designed for <span>EliteSnackVending.com</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════ CONTACT PAGE ══════════════════ -->
+<div id="page-contact" class="page">
+  <div class="services-hero">
+    <div class="section-label">Get in Touch</div>
+    <h1 class="section-title" style="color:var(--white);margin-bottom:16px">Request a Vending Machine</h1>
+    <p class="section-subtitle" style="margin:0 auto;max-width:520px">Tell us about your location and we'll get back to you quickly to discuss how we can serve you — at zero cost.</p>
+  </div>
+
+  <section class="contact-section">
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-info-title">Let's Start a Conversation</h2>
+        <p class="contact-info-sub">Whether you're ready to get a machine placed or just have questions about how our service works, we're here to help. Reach out and we'll respond promptly.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">🌐</div>
+            <div>
+              <div class="contact-item-label">Website</div>
+              <div class="contact-item-value">EliteSnackVending.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">info@EliteSnackVending.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Service Area</div>
+              <div class="contact-item-value">Regional — Multiple Locations</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <div class="contact-item-label">Response Time</div>
+              <div class="contact-item-value">Within 1–2 Business Days</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Request a Machine</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Organization / Business Name</label>
+          <input type="text" placeholder="Your Company or School Name" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(555) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label>Location Type</label>
+          <select>
+            <option value="">Select your location type...</option>
+            <option>Workplace / Office</option>
+            <option>School / University</option>
+            <option>Gym / Fitness Center</option>
+            <option>Auto Shop / Dealership</option>
+            <option>Emergency Services (Fire, Police, EMS)</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Tell us about your location, number of employees, or any special requirements..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:16px" onclick="submitForm()">
+          Send Request →
+        </button>
+        <p style="font-size:12px;color:var(--text-light);text-align:center;margin-top:12px">We'll get back to you within 1–2 business days. No spam, ever.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand-name">Elite Snack Vending</div>
+        <p class="footer-brand-tagline">Premium vending machine placement for workplaces, schools, gyms, and more.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul>
+          <li><a onclick="navigate('home')">Home</a></li>
+          <li><a onclick="navigate('about')">About Us</a></li>
+          <li><a onclick="navigate('services')">Services</a></li>
+          <li><a onclick="navigate('products')">Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a>info@EliteSnackVending.com</a></li>
+          <li><a>EliteSnackVending.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Elite Snack Vending. All rights reserved.</div>
+      <div>Designed for <span>EliteSnackVending.com</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Message sent! We'll be in touch soon.</div>
+
+<script>
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // NAVIGATION
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navLink = document.getElementById('nav-' + page);
+    if (navLink) navLink.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeMobile();
+  }
+
+  // MOBILE MENU
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // FORM TOAST
+  function submitForm() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // ENTRANCE ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .why-card, .product-card, .loc-card, .value-card, .big-product-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
